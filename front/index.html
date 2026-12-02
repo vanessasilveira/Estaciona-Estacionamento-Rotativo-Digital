@@ -72,37 +72,7 @@
 </head>
 <body class="bg-slate-900 min-h-screen flex flex-col items-center justify-center p-0 sm:p-4 font-sans antialiased text-slate-800 select-none">
 
-  <!-- Barra Superior Auxiliar (Apenas Desktop para facilitar testes do fluxograma) -->
-  <div class="hidden sm:flex items-center justify-between w-full max-w-[412px] mb-2.5 px-2 text-xs text-slate-300">
-    <div class="flex items-center gap-1.5">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-      <span class="font-medium">Protótipo Interativo • Fluxograma</span>
-    </div>
-    <div class="flex items-center gap-2">
-      <button onclick="resetFullApp()" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
-        Reiniciar
-      </button>
-    </div>
-  </div>
-
-  <!-- Smartphone Frame -->
-  <div id="phone-frame" class="relative w-full sm:w-[412px] h-[100dvh] sm:h-[844px] bg-slate-50 sm:rounded-[44px] sm:border-[10px] sm:border-slate-800 shadow-2xl overflow-hidden flex flex-col">
-
-    <!-- Status Bar do Celular -->
-    <div id="status-bar" class="bg-slate-900 text-white px-6 pt-2.5 pb-2 flex items-center justify-between text-xs font-semibold z-30 shrink-0">
-      <span id="clock-time">20:40</span>
-      <!-- Notch decorativo no desktop -->
-      <div class="hidden sm:block w-24 h-4 bg-black rounded-full"></div>
-      <div class="flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21L15.6 16.2C14.6 15.45 13.35 15 12 15C10.65 15 9.4 15.45 8.4 16.2L12 21ZM12 3C7.95 3 4.21 4.34 1.2 6.6L3 9C5.5 7.12 8.62 6 12 6C15.38 6 18.5 7.12 21 9L22.8 6.6C19.79 4.34 16.05 3 12 3ZM12 9C9.3 9 6.81 9.89 4.8 11.4L6.6 13.8C8.1 12.67 9.97 12 12 12C14.03 12 15.9 12.67 17.4 13.8L19.2 11.4C17.19 9.89 14.7 9 12 9Z"/></svg>
-        <div class="flex items-center gap-0.5">
-          <div class="w-5 h-2.5 border border-white/80 rounded-sm p-[1px] flex items-center">
-            <div class="w-4 h-full bg-emerald-400 rounded-[1px]"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
+     
     <!-- Notificação Push Flutuante (Aparece ao gerar ticket ou avisos importantes) -->
     <div id="push-notification" class="hidden absolute top-11 left-3 right-3 z-50 bg-slate-900/95 backdrop-blur-md text-white p-3.5 rounded-2xl shadow-xl border border-slate-700/80 animate-push">
       <div class="flex items-start gap-3">
@@ -135,7 +105,7 @@
     <!-- ========================================================= -->
     <!-- TELA 1: LOGIN (INÍCIO DO APP)                             -->
     <!-- ========================================================= -->
-    <section id="screen-login" class="flex-1 flex flex-col justify-between bg-white phone-scroll overflow-y-auto px-6 py-6">
+    <section id="screen-login" class="flex flex-col justify-between  overflow-y-auto px-6 py-6">
       <div>
         <!-- Logo do App -->
         <div class="flex flex-col items-center text-center mt-2 mb-6">
@@ -153,7 +123,7 @@
         <!-- Formulário de Login -->
         <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3.5">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail</label>
+            <label class="block text-xs font-semibold text-white mb-1">E-mail</label>
             <div class="relative">
               <input id="login-email" type="email" required placeholder="seuemail@exemplo.com"
                 class="w-full pl-10 pr-3.5 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition" />
@@ -164,12 +134,20 @@
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Senha</label>
+            <label class="block text-xs font-semibold text-white mb-1">Senha</label>
             <div class="relative">
-              <input id="login-password" type="password" required placeholder="••••••••"
+              <input 
+              id="login-password" 
+              type="password" 
+              required placeholder="••••••••"
                 class="w-full pl-10 pr-10 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition" />
-              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" 
+              fill="none" stroke="currentColor" 
+              stroke-width="2" 
+              viewBox="0 0 24 24">
+                <path stroke-linecap="round" 
+                stroke-linejoin="round" 
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
               </svg>
               <button type="button" onclick="togglePasswordVisibility('login-password')" class="absolute right-3 top-3 text-slate-400 hover:text-slate-600 p-0.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -235,59 +213,59 @@
     <!-- ========================================================= -->
     <!-- TELA 2: CADASTRO DE USUÁRIO                               -->
     <!-- ========================================================= -->
-    <section id="screen-register-user" class="hidden flex-1 flex flex-col bg-slate-50 overflow-hidden">
+    <section id="screen-register-user" class="hidden flex flex-col overflow-hidden">
       <!-- Header -->
-      <div class="bg-white px-5 py-3.5 border-b border-slate-200 flex items-center gap-3 shrink-0">
+      <div class=" px-5 py-3.5 border-b border-slate-200 flex items-center gap-3 shrink-0">
         <button type="button" onclick="navigateTo('screen-login')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
         </button>
         <div>
-          <h2 class="text-base font-bold text-slate-900">Criar Conta</h2>
-          <p class="text-[11px] text-slate-500">Preencha seus dados para acessar o RotaPark</p>
+          <h2 class="text-base font-bold text-white">Criar Conta</h2>
+          <p class="text-[11px] text-white">Preencha seus dados para acessar o RotaPark</p>
         </div>
       </div>
 
       <!-- Formulário -->
       <form id="register-user-form" onsubmit="handleRegisterUser(event)" class="flex-1 phone-scroll overflow-y-auto px-5 py-4 space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo *</label>
+          <label class="block text-xs font-semibold text-white mb-1">Nome Completo *</label>
           <input id="reg-name" type="text" required placeholder="Ex: Alessandro Silva"
             class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">CPF *</label>
+            <label class="block text-xs font-semibold text-white mb-1">CPF *</label>
             <input id="reg-cpf" type="text" required maxlength="14" oninput="maskCPF(this)" placeholder="000.000.000-00"
               class="w-full px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Telefone *</label>
+            <label class="block text-xs font-semibold text-white mb-1">Telefone *</label>
             <input id="reg-phone" type="text" required maxlength="15" oninput="maskPhone(this)" placeholder="(00) 00000-0000"
               class="w-full px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail *</label>
+          <label class="block text-xs font-semibold text-white mb-1">E-mail *</label>
           <input id="reg-email" type="email" required placeholder="seuemail@exemplo.com"
             class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">CEP *</label>
+          <label class="block text-xs font-semibold text-white mb-1">CEP *</label>
           <input id="reg-cep" type="text" required maxlength="9" oninput="maskCEP(this)" placeholder="00000-000"
             class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Senha *</label>
+            <label class="block text-xs font-semibold text-white mb-1">Senha *</label>
             <input id="reg-pass" type="password" required minlength="4" placeholder="••••••••"
               class="w-full px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Confirmar Senha *</label>
+            <label class="block text-xs font-semibold text-white mb-1">Confirmar Senha *</label>
             <input id="reg-pass-confirm" type="password" required minlength="4" placeholder="••••••••"
               class="w-full px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
           </div>
@@ -306,119 +284,106 @@
         </div>
       </form>
     </section>
+<!-- ========================================================= -->
+<!-- TELA 3: CADASTRO DE VEÍCULO                               -->
+<!-- ========================================================= -->
+<section id="screen-register-vehicle" class="hidden flex flex-col overflow-hidden">
+<!-- Header -->
+<div class="px-5 py-3.5 flex items-center justify-between shrink-0">
+  <div class="flex items-center gap-3">
+    <button id="btn-back-vehicle" type="button" onclick="cancelVehicleScreen()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <div>
+      <h2 class="text-base font-bold text-white">Cadastro de Veículo</h2>
+      <p class="text-[11px] text-slate-500">Informe o veículo e os dados do titular</p>
+    </div>
+  </div>
+</div>
+  <form id="register-vehicle-form" onsubmit="handleRegisterVehicle(event)" class="flex-1 phone-scroll overflow-y-auto px-5 py-4 space-y-4">
 
-    <!-- ========================================================= -->
-    <!-- TELA 3: CADASTRO DE VEÍCULO                               -->
-    <!-- ========================================================= -->
-    <section id="screen-register-vehicle" class="hidden flex-1 flex flex-col bg-slate-50 overflow-hidden">
-      <!-- Header -->
-      <div class="bg-white px-5 py-3.5 border-b border-slate-200 flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-3">
-          <button id="btn-back-vehicle" type="button" onclick="cancelVehicleScreen()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-          </button>
-          <div>
-            <h2 class="text-base font-bold text-slate-900">Cadastro de Veículo</h2>
-            <p class="text-[11px] text-slate-500">Informe o veículo e os dados do titular</p>
-          </div>
-        </div>
-      </div>
+<!-- Seção 1: Dados do Veículo -->
+<div class="p-3.5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+  <h3 class="text-xs font-bold uppercase tracking-wider text-blue-700 flex items-center gap-1.5">
+    <span>🚗</span> Dados do Veículo
+  </h3>
 
-      <form id="register-vehicle-form" onsubmit="handleRegisterVehicle(event)" class="flex-1 phone-scroll overflow-y-auto px-5 py-4 space-y-4">
-        <!-- Preview Mini Placa Mercosul -->
-        <div class="bg-white border-2 border-slate-800 rounded-xl overflow-hidden shadow-sm max-w-[210px] mx-auto">
-          <div class="bg-blue-700 text-white text-[9px] font-bold px-2.5 py-0.5 flex items-center justify-between tracking-wider">
-            <span>BRASIL</span>
-            <span class="text-[8px] opacity-80">MERCOSUL</span>
-          </div>
-          <div id="plate-preview" class="text-center font-mono text-xl font-extrabold tracking-widest py-1.5 text-slate-900 bg-white">
-            ABC1D23
-          </div>
-        </div>
+  <div class="grid grid-cols-2 gap-2.5">
+    <div>
+      <label class="block text-xs font-semibold text-white mb-1">Placa *</label>
+      <input id="veh-plate" type="text" required maxlength="8" oninput="updatePlatePreview(this)" placeholder="ABC1D23"
+        class="w-full px-3 py-2 text-sm font-mono uppercase bg-slate-800 border border-slate-600 text-white placeholder-slate-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
+    </div>
+    <div>
+      <label class="block text-xs font-semibold text-white mb-1">Cor *</label>
+      <input id="veh-color" type="text" required placeholder="Ex: Prata"
+        class="w-full px-3 py-2 text-sm bg-slate-800 border border-slate-600 text-white placeholder-slate-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
+    </div>
+  </div>
 
-        <!-- Seção 1: Dados do Veículo -->
-        <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-blue-700 flex items-center gap-1.5">
-            <span>🚗</span> Dados do Veículo
-          </h3>
+  <div>
+    <label class="block text-xs font-semibold text-white mb-1">Modelo do Veículo *</label>
+    <input id="veh-model" type="text" required placeholder="Ex: Fiat Argo 1.0 / Honda Civic"
+      class="w-full px-3.5 py-2 text-sm bg-slate-800 border border-slate-600 text-white placeholder-slate-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
+  </div>
+</div>
+<!-- Seção 2: Dados do Titular -->
+<div class="p-3.5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+  <div class="flex items-center justify-between">
+    <h3 class="text-xs font-bold uppercase tracking-wider text-blue-700 flex items-center gap-1.5">
+      <span>👤</span> Dados do Titular
+    </h3>
+    <button type="button" onclick="autofillOwnerData()" class="text-[11px] font-semibold text-blue-600 hover:underline px-2 py-0.5 rounded-md">
+      Usar meus dados
+    </button>
+  </div>
 
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Placa *</label>
-              <input id="veh-plate" type="text" required maxlength="8" oninput="updatePlatePreview(this)" placeholder="ABC1D23"
-                class="w-full px-3 py-2 text-sm font-mono uppercase bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Cor *</label>
-              <input id="veh-color" type="text" required placeholder="Ex: Prata"
-                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
-            </div>
-          </div>
+  <div>
+    <label class="block text-xs font-semibold text-white mb-1">Nome do Titular *</label>
+    <input id="owner-name" type="text" required placeholder="Nome completo do proprietário"
+      class="w-full px-3 py-2 text-sm bg-slate-800 border border-slate-600 text-white placeholder-slate-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
+  </div>
 
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Modelo do Veículo *</label>
-            <input id="veh-model" type="text" required placeholder="Ex: Fiat Argo 1.0 / Honda Civic"
-              class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
-          </div>
-        </div>
+  <div class="grid grid-cols-2 gap-2.5">
+    <div>
+      <label class="block text-xs font-semibold text-white mb-1">CPF *</label>
+      <input id="owner-cpf" type="text" required maxlength="14" oninput="maskCPF(this)" placeholder="000.000.000-00"
+        class="w-full px-3 py-2 text-sm bg-slate-800 border border-slate-600 text-white placeholder-slate-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
+    </div>
+    <div>
+      <label class="block text-xs font-semibold text-white mb-1">Telefone *</label>
+      <input id="owner-phone" type="text" required maxlength="15" oninput="maskPhone(this)" placeholder="(00) 00000-0000"
+        class="w-full px-3 py-2 text-sm bg-slate-800 border border-slate-600 text-white placeholder-slate-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
+    </div>
+  </div>
 
-        <!-- Seção 2: Dados do Titular -->
-        <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-700 flex items-center gap-1.5">
-              <span>👤</span> Dados do Titular
-            </h3>
-            <button type="button" onclick="autofillOwnerData()" class="text-[11px] font-semibold text-blue-600 hover:underline bg-blue-50 px-2 py-0.5 rounded-md">
-              Usar meus dados
-            </button>
-          </div>
+  <div class="grid grid-cols-3 gap-2.5">
+    <div class="col-span-2">
+      <label class="block text-xs font-semibold text-white mb-1">E-mail *</label>
+      <input id="owner-email" type="email" required placeholder="titular@email.com"
+        class="w-full px-3 py-2 text-sm bg-slate-800 border border-slate-600 text-white placeholder-slate-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
+    </div>
+    <div>
+      <label class="block text-xs font-semibold text-white mb-1">CEP *</label>
+      <input id="owner-cep" type="text" required maxlength="9" oninput="maskCEP(this)" placeholder="00000-000"
+        class="w-full px-2.5 py-2 text-sm bg-slate-800 border border-slate-600 text-white placeholder-slate-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
+    </div>
+  </div>
+</div>
 
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Nome do Titular *</label>
-            <input id="owner-name" type="text" required placeholder="Nome completo do proprietário"
-              class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
-          </div>
+<div id="reg-veh-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 font-medium"></div>
 
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">CPF *</label>
-              <input id="owner-cpf" type="text" required maxlength="14" oninput="maskCPF(this)" placeholder="000.000.000-00"
-                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Telefone *</label>
-              <input id="owner-phone" type="text" required maxlength="15" oninput="maskPhone(this)" placeholder="(00) 00000-0000"
-                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="col-span-2">
-              <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail *</label>
-              <input id="owner-email" type="email" required placeholder="titular@email.com"
-                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">CEP *</label>
-              <input id="owner-cep" type="text" required maxlength="9" oninput="maskCEP(this)" placeholder="00000-000"
-                class="w-full px-2.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
-            </div>
-          </div>
-        </div>
-
-        <div id="reg-veh-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 font-medium"></div>
-
-        <!-- Botões Salvar Cadastro e Cancelar -->
-        <div class="pt-1 pb-3 flex gap-2.5">
-          <button type="button" onclick="cancelVehicleScreen()" class="flex-1 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs rounded-xl transition">
-            Cancelar
-          </button>
-          <button type="submit" class="flex-[2] py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-md shadow-blue-600/20 transition">
-            Salvar Cadastro
-          </button>
-        </div>
-      </form>
-    </section>
+<!-- Botões Salvar Cadastro e Cancelar -->
+    <div class="pt-1 pb-3 flex gap-2.5">
+      <button type="button" onclick="cancelVehicleScreen()" class="flex-1 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs rounded-xl transition">
+        Cancelar
+      </button>
+      <button type="submit" class="flex-[2] py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-md shadow-blue-600/20 transition">
+        Salvar Cadastro
+      </button>
+    </div>
+  </form>
+</section>
 
     <!-- ========================================================= -->
     <!-- TELA 4: TELA INICIAL (MAPA + 5 RUAS + BOTÃO "i")          -->
